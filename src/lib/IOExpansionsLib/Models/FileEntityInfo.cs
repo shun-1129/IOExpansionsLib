@@ -139,13 +139,14 @@ namespace IOExpansionsLib.Models
         /// <param name="destDirectoryPath">移動先パス</param>
         /// <param name="fileName">移動先のファイル名（省略時は元のファイル名を使用）</param>
         /// <param name="overwrite">上書きするか</param>
-        public void MoveTo ( string destDirectoryPath , string fileName = "" , bool overwrite = false )
+        public FileEntityInfo MoveTo ( string destDirectoryPath , string fileName = "" , bool overwrite = false )
         {
             string destFilePath = string.IsNullOrEmpty ( fileName )
                 ? Path.Combine ( destDirectoryPath , _fileInfo.Name )
                 : Path.Combine ( destDirectoryPath , fileName );
 
             _fileInfo.MoveTo ( destFilePath , overwrite );
+            return new FileEntityInfo ( destFilePath );
         }
 
         /// <summary>
@@ -153,7 +154,7 @@ namespace IOExpansionsLib.Models
         /// </summary>
         /// <param name="destDirectoryPath">移動先ディレクトリのパス</param>
         /// <param name="fileName">移動先のファイル名（省略時は元のファイル名を使用）</param>
-        public void MoveWithTimestampIfExistsTo ( string destDirectoryPath , string fileName = "" )
+        public FileEntityInfo MoveWithTimestampIfExistsTo ( string destDirectoryPath , string fileName = "" )
         {
             string destFilePath = string.IsNullOrEmpty ( fileName )
                 ? Path.Combine ( destDirectoryPath , _fileInfo.Name )
@@ -167,6 +168,7 @@ namespace IOExpansionsLib.Models
             }
 
             _fileInfo.MoveTo ( destFilePath );
+            return new FileEntityInfo ( destFilePath );
         }
 
         /// <summary>
